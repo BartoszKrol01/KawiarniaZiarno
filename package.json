@@ -4,7 +4,8 @@
   "description": "Projekt na studia. Prosta aplikacja webowa Kawiarnia Ziarno",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "npm start"
   },
   "keywords": [],
   "author": "Bartosz Król <s31572@pjwstk.edu.pl>",
