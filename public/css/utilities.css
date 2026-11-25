@@ -1,0 +1,12 @@
+/*utilities*/
+.muted {
+    color: var(--text-muted);
+}
+
+.text-small {
+    font-size: var(--text-sm);
+}
+
+.full-width {
+    width: 100%;
+}

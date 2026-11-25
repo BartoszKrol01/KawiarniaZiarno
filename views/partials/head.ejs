@@ -6,6 +6,11 @@
     <meta name="author" content="Bartosz Król">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <% for (const style of (locals.styles ?? [])) { %>
+    <link rel="stylesheet" href="/css/<%= style %>.css">
+    <% } %>
+    <link rel="stylesheet" href="/css/utilities.css">
 </head>

@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'node:path';
 
-import {openHours} from "./config/open-hours.js";
+import {openHours, openHours30MinInterval} from "./config/open-hours.js";
 import {links} from "./config/links.js";
 
 const app = express();
@@ -17,7 +17,7 @@ app.get(links.start.href, (req, res) => {
 });
 
 app.get(links.res.href, (req, res) => {
-    res.render('reservation', {});
+    res.render('reservation', {hourSlots: openHours30MinInterval()});
 });
 
 app.get(links.res_list.href, (req, res) => {

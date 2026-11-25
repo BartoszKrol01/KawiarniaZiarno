@@ -2,9 +2,63 @@
 <html lang="pl">
 <%- include('partials/head.ejs', {
 title: 'Rezerwacja',
-description: 'Formularz rezerwacji stolików w Kawiarni Ziarno'}) %>
+description: 'Formularz rezerwacji stolików w Kawiarni Ziarno',
+styles: ['form'] }) %>
 <body>
 <%- include('partials/header.ejs', {active: links.res.key, subheader: 'Zarezerwuj stolik online'}) %>
+<section>
+    <h2>Rezerwacja stolika</h2>
+    <div></div>
+    <form class="form" autocomplete="off">
+        <div class="field">
+            <label for="name" class="field__label">Imię i nazwisko</label>
+            <input id="name" type="text" placeholder="np. Jan Kowalski" class="field__input">
+            <small class="error-msg"></small>
+        </div>
+        <div>
+            <label for="phone" class="field__label">Telefon</label>
+            <input id="phone" type="tel" placeholder="np. 123 456 789" class="field__input">
+            <small class="error-msg"></small>
+        </div>
+        <div class="single-row">
+            <div class="field">
+                <label for="res-date" class="field__label">Data</label>
+                <input id="res-date" type="date" class="field__input">
+                <small class="error-msg"></small>
+            </div>
+            <div class="field">
+                <label for="res-time" class="field__label">Godzina</label>
+                <select id="res-time" class="field__input">
+                    <option value="" selected>-- Wybierz --</option>
+                    <% for (const slot of hourSlots) { %>
+                        <option><%= slot %></option>
+                    <% } %>
+                </select>
+                <small class="error-msg"></small>
+            </div>
+        </div>
+        <div>
+            <label for="num-of-people" class="field__label">Liczba osób</label>
+            <input id="num-of-people" type="number" value="2" class="field__input">
+            <small class="error-msg"></small>
+        </div>
+        <fieldset class="place">
+            <legend class="field__label">Miejsce</legend>
+            <input id="main-hall" type="radio" name="location" value="main-hall" checked>
+            <label for="main-hall">Sala główna</label>
+            <input id="garden" type="radio" name="location" value="garden">
+            <label for="garden">Ogródek</label>
+        </fieldset>
+        <div>
+            <label for="special-instructions" class="field__label">Uwagi (opcjonalnie)</label>
+            <textarea id="special-instructions" placeholder="np. krzesełko dla dziecka"
+                      class="field__input"></textarea>
+            <small class="note">max 150 znaków</small>
+            <small class="error-msg"></small>
+        </div>
+        <button type="submit" class="btn btn--primary full-width">Zarezerwuj</button>
+    </form>
+</section>
 <%- include('partials/footer.ejs') %>
 </body>
 </html>
