@@ -1,0 +1,70 @@
+:root {
+    /* Tła */
+    --bg: #f5efe6;            /* tło strony (body) */
+    --white: #ffffff;         /* sekcje, pola, tekst przycisku */
+
+    /* Kolor główny */
+    --brown: #6b4226;         /* nagłówek, przycisk, h2, karta „Sala główna” */
+    --brown-dark: #5a371f;    /* pasek nawigacji, hover przycisku */
+
+    /* Tekst */
+    --text: #3b2a20;          /* zwykły tekst */
+    --text-light: #f0e0cc;    /* jasny tekst na brązie (podtytuł) */
+    --text-muted: #8a7766;    /* podpowiedzi, licznik, uwagi */
+
+    /* Formularz */
+    --border: #c9b8a6;        /* ramka pól */
+
+    /* Linie i tabele */
+    --line: #eeeeee;          /* linie w tabeli godzin otwarcia */
+    --line-light: #f0e8de;    /* linie w tabeli cennika */
+
+    /* Błąd */
+    --error: #c0392b;         /* tekst i ramka błędu */
+    --error-bg: #fdecea;      /* tło pola z błędem */
+
+    /* Sukces / ogródek */
+    --green: #4a7c59;         /* ramka sukcesu, karta „Ogródek” */
+    --success-text: #2f5a3b;  /* napis sukcesu */
+    --success-bg: #e8f3ea;    /* tło ramki sukcesu */
+
+    /* Karty rezerwacji */
+    --card-hall-bg: #faf6f1;  /* tło karty „Sala główna” */
+    --card-garden-bg: #eef5ef;/* tło karty „Ogródek” */
+
+    /* Paragon */
+    --receipt-bg: #fffdf9;    /* tło paragonu zamówienia */
+
+    /* Cień */
+    --shadow: rgba(0, 0, 0, 0.08); /* cień sekcji */
+
+    /* Odstępy (padding, margin, gap) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+
+    /* Zaokrąglenia */
+    --radius-sm: 4px;         /* przyciski, pola, alerty, karty */
+    --radius-md: 8px;         /* sekcje, zdjęcia */
+
+    /* Rozmiary czcionek */
+    --text-sm: 13px;          /* podpowiedzi, komunikaty błędów, plakietki */
+    --text-base: 15px;        /* zwykły tekst */
+    --text-lg: 18px;          /* tekst powitalny, przyciski */
+}
+
+/*global*/
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: var(--text-base);
+    background-color: var(--bg);
+    margin: 0;
+    color: var(--text);
+}

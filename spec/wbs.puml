@@ -36,10 +36,10 @@ wbsDiagram {
 '===================== 2. PLIKI STATYCZNE (a) =====================
 **[#d9ead3] 2. Zasoby statyczne (a)
 ***[#d9ead3] 2.1 Serwowanie folderu z plikami statycznymi
-***[#d9ead3] 2.2 Arkusz stylów z ćwiczenia 3
+***[#d9ead3] 2.2 Bazowy arkusz stylów z ćwiczenia 3
 ***[#d9ead3] 2.3 Grafika lokalu
-***[#d9ead3] 2.4 Strona główna
-***[#d9ead3] 2.5 Nawigacja na stronie głównej
+***[#d9ead3] 2.4 Strona główna (EJS)
+***[#d9ead3] 2.5 Statyczna strona: regulamin rezerwacji
 
 '===================== 3. WIDOKI WSPÓLNE =====================
 **[#e8e8e8] 3. Widoki EJS – części wspólne

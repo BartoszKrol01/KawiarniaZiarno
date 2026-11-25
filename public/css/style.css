@@ -1,0 +1,140 @@
+/*header*/
+.brand {
+    color: var(--white);
+    text-align: center;
+    background-color: var(--brown);
+    background-image: url("../img/header-pattern.svg");
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+}
+
+.brand p {
+    color: var(--text-light);
+}
+
+.navigation {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: var(--brown-dark);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+.navigation li a {
+    display: block;
+    color: var(--white);
+    text-align: center;
+    padding: var(--space-3) var(--space-4);
+    text-decoration: none;
+}
+
+.navigation li a:hover {
+    background-color: var(--brown);
+}
+
+.active-nav-item {
+    border-bottom: 3px solid var(--text-light);
+}
+
+.active-nav-item a {
+    color: var(--text-light);
+    font-weight: bold;
+}
+
+/*section*/
+h2 {
+    color: var(--brown)
+}
+
+section {
+    margin: 5% 15% 0;
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: 0 2px 6px var(--shadow);
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.hero img {
+    width: 550px;
+    height: 300px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+}
+
+.btn {
+    cursor: pointer;
+    padding: var(--space-3) var(--space-5);
+    font-weight: bold;
+    font-size: var(--text-lg);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--brown);
+    display: inline-block;
+}
+
+.btn--primary {
+    background-color: var(--brown);
+    color: var(--white);
+}
+
+.btn--secondary {
+    background-color: var(--text-light);
+    color: var(--brown);
+}
+
+.hero p {
+    font-size: var(--text-lg);
+}
+
+.open-hours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.open-hours li {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-1);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-lg);
+}
+
+.open-hours li span:last-child {
+    padding-right: var(--space-6);
+}
+
+.muted {
+    color: var(--text-muted)
+}
+
+.text-small {
+    font-size: var(--text-sm);
+}
+
+footer {
+    text-align: center;
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-3);
+}
+
+.contract ol {
+    padding-left: var(--space-4);
+}
+
+.contract ol li {
+    margin: var(--space-1) 0;
+}
