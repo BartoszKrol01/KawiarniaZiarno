@@ -9,38 +9,47 @@ styles: ['form'] }) %>
 <section>
     <h2>Rezerwacja stolika</h2>
     <div></div>
-    <form class="form" autocomplete="off">
+    <form novalidate class="form" autocomplete="off" method="post">
         <div class="field">
             <label for="name" class="field__label">Imię i nazwisko</label>
-            <input id="name" type="text" placeholder="np. Jan Kowalski" class="field__input">
-            <small class="error-msg"></small>
+            <input name="name" id="name" type="text" placeholder="np. Jan Kowalski"
+                   class="field__input <%= errors.name ? 'field__input-error' : '' %>" value="<%= values.name ?? '' %>">
+            <small class="field__error-msg"><%= errors.name ?? '' %></small>
         </div>
-        <div>
+        <div class="field">
             <label for="phone" class="field__label">Telefon</label>
-            <input id="phone" type="tel" placeholder="np. 123 456 789" class="field__input">
-            <small class="error-msg"></small>
-        </div>
-        <div class="single-row">
-            <div class="field">
-                <label for="res-date" class="field__label">Data</label>
-                <input id="res-date" type="date" class="field__input">
-                <small class="error-msg"></small>
-            </div>
-            <div class="field">
-                <label for="res-time" class="field__label">Godzina</label>
-                <select id="res-time" class="field__input">
-                    <option value="" selected>-- Wybierz --</option>
-                    <% for (const slot of hourSlots) { %>
-                        <option><%= slot %></option>
-                    <% } %>
-                </select>
-                <small class="error-msg"></small>
-            </div>
+            <input name="phone" id="phone" type="tel" placeholder="np. 123 456 789"
+                   class="field__input <%= errors.phone ? 'field__input-error' : '' %>"
+                   value="<%= values.phone ?? '' %>">
+            <small class="field__error-msg"><%= errors.phone ?? '' %></small>
         </div>
         <div>
+            <div class="single-row">
+                <div class="field">
+                    <label for="res-date" class="field__label">Data</label>
+                    <input name="date" id="res-date" type="date"
+                           class="field__input <%= errors.date ? 'field__input-error' : '' %>"
+                           value="<%= values.date ?? '' %>">
+                </div>
+                <div class="field">
+                    <label for="res-time" class="field__label">Godzina</label>
+                    <select name="time" id="res-time"
+                            class="field__input <%= errors.date ? 'field__input-error' : '' %>">
+                        <option value="" selected>-- Wybierz --</option>
+                        <% for (const slot of hourSlots) { %>
+                            <option value="<%= slot %>" <%= values.time === slot ? 'selected' : '' %>><%= slot %></option>
+                        <% } %>
+                    </select>
+                </div>
+            </div>
+            <small class="field__error-msg"><%= errors.date ?? '' %></small>
+        </div>
+        <div class="field">
             <label for="num-of-people" class="field__label">Liczba osób</label>
-            <input id="num-of-people" type="number" value="2" class="field__input">
-            <small class="error-msg"></small>
+            <input name="people" id="num-of-people" type="number" placeholder="2"
+                   class="field__input <%= errors.people ? 'field__input-error' : '' %>"
+                   value="<%= values.people ?? '' %>">
+            <small class="field__error-msg"><%= errors.people ?? '' %></small>
         </div>
         <fieldset class="place">
             <legend class="field__label">Miejsce</legend>
@@ -49,12 +58,12 @@ styles: ['form'] }) %>
             <input id="garden" type="radio" name="location" value="garden">
             <label for="garden">Ogródek</label>
         </fieldset>
-        <div>
-            <label for="special-instructions" class="field__label">Uwagi (opcjonalnie)</label>
-            <textarea id="special-instructions" placeholder="np. krzesełko dla dziecka"
-                      class="field__input"></textarea>
+        <div class="field">
+            <label for="note" class="field__label">Uwagi (opcjonalnie)</label>
+            <textarea name="note" id="note" placeholder="np. krzesełko dla dziecka"
+                      class="field__input <%= errors.note ? 'field__input-error' : '' %>"><%= values.note ?? '' %></textarea>
             <small class="note">max 150 znaków</small>
-            <small class="error-msg"></small>
+            <small class="field__error-msg"><%= errors.note ?? '' %></small>
         </div>
         <button type="submit" class="btn btn--primary full-width">Zarezerwuj</button>
     </form>

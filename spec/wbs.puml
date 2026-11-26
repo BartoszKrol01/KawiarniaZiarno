@@ -22,139 +22,26 @@ wbsDiagram {
 
 * Kawiarnia Ziarno – backend
 
-'===================== 1. ŚRODOWISKO =====================
-**[#e8e8e8] 1. Środowisko i projekt
-***[#e8e8e8] 1.1 Instalacja Node.js i npm
-***[#e8e8e8] 1.2 Inicjalizacja projektu npm
-***[#e8e8e8] 1.3 Lokalne repozytorium Git
-***[#e8e8e8] 1.4 Ignorowanie zależności i danych w Git
-***[#e8e8e8] 1.5 Dodanie zależności Express i EJS
-***[#e8e8e8] 1.6 Skrypty uruchomieniowe\n(zwykły i developerski)
-***[#e8e8e8] 1.7 Uruchomienie serwera
-***[#e8e8e8] 1.8 Struktura folderów projektu
+'===================== 1. PODSTAWY =====================
+**[#e8e8e8] 1. Podstawy aplikacji
+***[#e8e8e8] 1.1 Postawienie projektu\n(Node, Express, EJS, Git)
+***[#d9ead3] 1.2 Strona główna, regulamin\ni wspólny wygląd stron (a)
+***[#e8e8e8] 1.3 Zapis danych w pliku
+***[#e6d9f2] 1.4 Logowanie żądań (e)
 
-'===================== 2. PLIKI STATYCZNE (a) =====================
-**[#d9ead3] 2. Zasoby statyczne (a)
-***[#d9ead3] 2.1 Serwowanie folderu z plikami statycznymi
-***[#d9ead3] 2.2 Bazowy arkusz stylów z ćwiczenia 3
-***[#d9ead3] 2.3 Grafika lokalu
-***[#d9ead3] 2.4 Strona główna (EJS)
-***[#d9ead3] 2.5 Statyczna strona: regulamin rezerwacji
+'===================== 2. REZERWACJA (b + c) =====================
+**[#cfe2f3] 2. Rezerwacja stolika (b + c)
+***[#cfe2f3] 2.1 Formularz rezerwacji
+***[#cfe2f3] 2.2 Sprawdzanie rezerwacji\ni komunikaty błędów (c)
+***[#cfe2f3] 2.3 Zapis rezerwacji\ni lista „Twoje rezerwacje” (b)
 
-'===================== 3. WIDOKI WSPÓLNE =====================
-**[#e8e8e8] 3. Widoki EJS – części wspólne
-***[#e8e8e8] 3.1 Konfiguracja silnika szablonów
-***[#e8e8e8] 3.2 Partial: nagłówek dokumentu
-***[#e8e8e8] 3.3 Partial: nagłówek strony z nawigacją
-***[#e8e8e8] 3.4 Wyróżnienie aktywnej zakładki
-***[#e8e8e8] 3.5 Partial: stopka
-***[#e8e8e8] 3.6 Partial: pole formularza\nz komunikatem błędu
-***[#e8e8e8] 3.7 Partial: komunikat zbiorczy
+'===================== 3. ZAMÓWIENIE (d) =====================
+**[#fce5cd] 3. Zamówienie na wynos (d)
+***[#fce5cd] 3.1 Formularz zamówienia\nze sprawdzaniem
+***[#fce5cd] 3.2 Wyliczenie ceny i paragon
 
-'===================== 4. REPOZYTORIUM PLIKOWE =====================
-**[#e8e8e8] 4. Zapis do pliku (symulacja bazy)
-***[#e8e8e8] 4.1 Odczyt danych z pliku
-***[#e8e8e8] 4.2 Obsługa braku pliku
-***[#e8e8e8] 4.3 Zapis danych do pliku
-***[#e8e8e8] 4.4 Tworzenie brakującego folderu danych
-***[#e8e8e8] 4.5 Nadawanie identyfikatora\ni daty utworzenia
-***[#e8e8e8] 4.6 Wyszukiwanie po identyfikatorze
-
-'===================== 5. REZERWACJA (b + c) =====================
-**[#cfe2f3] 5. Rezerwacja stolika (b + c)
-***[#cfe2f3] 5.1 Formularz
-****[#cfe2f3] 5.1.1 Szablon formularza rezerwacji
-****[#cfe2f3] 5.1.2 Wyświetlenie formularza
-****[#cfe2f3] 5.1.3 Lista godzin z jednego źródła
-***[#cfe2f3] 5.2 Odbiór danych
-****[#cfe2f3] 5.2.1 Odczyt danych formularza
-****[#cfe2f3] 5.2.2 Przyjęcie rezerwacji
-****[#cfe2f3] 5.2.3 Oczyszczenie danych wejściowych
-***[#cfe2f3] 5.3 Walidacja
-****[#cfe2f3] 5.3.1 Imię i nazwisko
-****[#cfe2f3] 5.3.2 Telefon
-****[#cfe2f3] 5.3.3 Data
-****[#cfe2f3] 5.3.4 Godzina
-****[#cfe2f3] 5.3.5 Termin (data + godzina)
-****[#cfe2f3] 5.3.6 Liczba osób
-****[#cfe2f3] 5.3.7 Miejsce
-****[#cfe2f3] 5.3.8 Uwagi
-***[#cfe2f3] 5.4 Odpowiedź przy błędach
-****[#cfe2f3] 5.4.1 Ponowne wyświetlenie formularza
-****[#cfe2f3] 5.4.2 Komunikaty przy polach
-****[#cfe2f3] 5.4.3 Komunikat dla terminu
-****[#cfe2f3] 5.4.4 Zachowanie wpisanych wartości
-****[#cfe2f3] 5.4.5 Komunikat zbiorczy
-***[#cfe2f3] 5.5 Odpowiedź przy sukcesie
-****[#cfe2f3] 5.5.1 Zapis rezerwacji
-****[#cfe2f3] 5.5.2 Przekierowanie po zapisie
-****[#cfe2f3] 5.5.3 Strona potwierdzenia
-****[#cfe2f3] 5.5.4 Formatowanie daty
-****[#cfe2f3] 5.5.5 Odmiana liczby osób
-****[#cfe2f3] 5.5.6 Uwagi tylko, gdy podane
-****[#cfe2f3] 5.5.7 Nieistniejąca rezerwacja
-***[#cfe2f3] 5.6 Lista rezerwacji
-****[#cfe2f3] 5.6.1 Strona listy rezerwacji
-****[#cfe2f3] 5.6.2 Pusta lista
-****[#cfe2f3] 5.6.3 Sortowanie według terminu
-
-'===================== 6. ZAMÓWIENIE (d) =====================
-**[#fce5cd] 6. Zamówienie na wynos (d)
-***[#fce5cd] 6.1 Dane i formularz
-****[#fce5cd] 6.1.1 Cennik
-****[#fce5cd] 6.1.2 Godziny odbioru
-****[#fce5cd] 6.1.3 Szablon formularza zamówienia
-****[#fce5cd] 6.1.4 Wyświetlenie formularza
-***[#fce5cd] 6.2 Odbiór danych
-****[#fce5cd] 6.2.1 Przyjęcie zamówienia
-****[#fce5cd] 6.2.2 Ujednolicenie listy dodatków
-***[#fce5cd] 6.3 Walidacja
-****[#fce5cd] 6.3.1 Napój
-****[#fce5cd] 6.3.2 Rozmiar
-****[#fce5cd] 6.3.3 Ilość
-****[#fce5cd] 6.3.4 Dodatki
-****[#fce5cd] 6.3.5 Godzina odbioru
-****[#fce5cd] 6.3.6 Kod rabatowy
-***[#fce5cd] 6.4 Odpowiedź przy błędach
-****[#fce5cd] 6.4.1 Ponowne wyświetlenie formularza
-****[#fce5cd] 6.4.2 Komunikaty przy polach
-****[#fce5cd] 6.4.3 Zachowanie wpisanych wartości
-***[#fce5cd] 6.5 Obliczenia
-****[#fce5cd] 6.5.1 Cena napoju według rozmiaru
-****[#fce5cd] 6.5.2 Dopłaty za dodatki
-****[#fce5cd] 6.5.3 Wartość według ilości
-****[#fce5cd] 6.5.4 Rabat poranny
-****[#fce5cd] 6.5.5 Rabat z kodu
-****[#fce5cd] 6.5.6 Łączenie rabatów
-****[#fce5cd] 6.5.7 Zaokrąglanie kwot
-***[#fce5cd] 6.6 Odpowiedź przy sukcesie
-****[#fce5cd] 6.6.1 Zapis zamówienia
-****[#fce5cd] 6.6.2 Przekierowanie po zapisie
-****[#fce5cd] 6.6.3 Paragon: pozycje i dopłaty
-****[#fce5cd] 6.6.4 Paragon: rabaty i suma
-****[#fce5cd] 6.6.5 Paragon: numer i godzina odbioru
-****[#fce5cd] 6.6.6 Format kwot w złotych
-****[#fce5cd] 6.6.7 Nieistniejące zamówienie
-
-'===================== 7. MIDDLEWARE (e) =====================
-**[#e6d9f2] 7. Middleware logujący (e)
-***[#e6d9f2] 7.1 Logowanie metody i ścieżki
-***[#e6d9f2] 7.2 Logowanie statusu i czasu obsługi
-***[#e6d9f2] 7.3 Podpięcie dla wszystkich żądań
-***[#e6d9f2] 7.4 Zapis logów do pliku
-
-'===================== 8. BŁĘDY =====================
-**[#e8e8e8] 8. Obsługa błędów
-***[#e8e8e8] 8.1 Strona „nie znaleziono”
-***[#e8e8e8] 8.2 Strona błędu serwera
-***[#e8e8e8] 8.3 Nieudany zapis do pliku
-
-'===================== 9. TESTY I ODDANIE =====================
-**[#e8e8e8] 9. Testy i oddanie
-***[#e8e8e8] 9.1 Testy ręczne rezerwacji
-***[#e8e8e8] 9.2 Testy ręczne zamówienia
-***[#e8e8e8] 9.3 Instrukcja uruchomienia (README)
-***[#e8e8e8] 9.4 Paczka do oddania
-***[#e8e8e8] 9.5 Wypchnięcie repozytorium na GitHub
+'===================== 4. ODDANIE =====================
+**[#e8e8e8] 4. Oddanie
+***[#e8e8e8] 4.1 Strony błędów, testy i oddanie
 
 @endwbs
