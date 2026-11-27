@@ -11,7 +11,7 @@ export function validateReservation(data) {
     if (!isDateValid(data.date, data.time))
         errors.date = '❌ Wybierz prawidłową przyszłą datę z co najmniej godzinnym wyprzedzeniem';
 
-    if (data.people && data.people < 1 || data.people > 8)
+    if (!data.people || data.people < 1 || data.people > 8)
         errors.people = '❌ Stolik pomieści od 1 do 8 osób.';
 
     if (data.note?.trim().length > 150)
@@ -24,11 +24,11 @@ export function validateReservation(data) {
     return errors;
 }
 
-function isDateValid(dateString, timeString) {
-    if (!dateString || !timeString)
+function isDateValid(dateText, timeText) {
+    if (!dateText || !timeText)
         return false;
 
-    const chosen = Temporal.PlainDateTime.from(`${dateString}T${timeString}`);
+    const chosen = Temporal.PlainDateTime.from(`${dateText}T${timeText}`);
     const earliestPossibleDate = Temporal.Now.plainDateTimeISO().add({hours: MIN_RESERVATION_TIME_AHEAD});
     return Temporal.PlainDateTime.compare(chosen, earliestPossibleDate)
 }

@@ -26,14 +26,14 @@ styles: ['form'] }) %>
         <div>
             <div class="single-row">
                 <div class="field">
-                    <label for="res-date" class="field__label">Data</label>
-                    <input name="date" id="res-date" type="date"
+                    <label for="date" class="field__label">Data</label>
+                    <input name="date" id="date" type="date"
                            class="field__input <%= errors.date ? 'field__input-error' : '' %>"
                            value="<%= values.date ?? '' %>">
                 </div>
                 <div class="field">
-                    <label for="res-time" class="field__label">Godzina</label>
-                    <select name="time" id="res-time"
+                    <label for="time" class="field__label">Godzina</label>
+                    <select name="time" id="time"
                             class="field__input <%= errors.date ? 'field__input-error' : '' %>">
                         <option value="" selected>-- Wybierz --</option>
                         <% for (const slot of hourSlots) { %>
@@ -45,13 +45,13 @@ styles: ['form'] }) %>
             <small class="field__error-msg"><%= errors.date ?? '' %></small>
         </div>
         <div class="field">
-            <label for="num-of-people" class="field__label">Liczba osób</label>
-            <input name="people" id="num-of-people" type="number" placeholder="2"
+            <label for="people" class="field__label">Liczba osób</label>
+            <input name="people" id="people" type="number" placeholder="2"
                    class="field__input <%= errors.people ? 'field__input-error' : '' %>"
                    value="<%= values.people ?? '' %>">
             <small class="field__error-msg"><%= errors.people ?? '' %></small>
         </div>
-        <fieldset class="place">
+        <fieldset class="form__fieldset">
             <legend class="field__label">Miejsce</legend>
             <input id="main-hall" type="radio" name="location" value="main-hall" checked>
             <label for="main-hall">Sala główna</label>

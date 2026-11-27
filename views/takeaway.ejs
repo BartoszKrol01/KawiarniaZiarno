@@ -6,6 +6,63 @@ description: 'Formularz służący do zamawiania kawy online w Kawiarni Ziarno',
 styles: ['form'] }) %>
 <body>
 <%- include('partials/header.ejs', {active: links.takeaway.key, subheader: 'Zamów kawę i odbierz bez kolejki'}) %>
+<section>
+    <h2>Zamówienie na wynos</h2>
+    <form class="form" autocomplete="off" novalidate method="POST">
+        <div class="field">
+            <label for="drink" class="field__label">Napój</label>
+            <select name="drink" id="drink" class="field__input">
+                <option value="" selected>-- Wybierz napój --</option>
+                <% for (const menuItem of Object.values(menu).filter(i => !i.extra)) { %>
+                    <option value="<%= menuItem.name %>"><%= menuItem.label %></option>
+                <% } %>
+            </select>
+        </div>
+        <fieldset class="form__fieldset">
+            <legend class="field__label">Rozmiar</legend>
+            <input id="s" type="radio" name="size" value="s" checked>
+            <label for="s">S (mały)</label>
+            <input id="m" type="radio" name="size" value="m">
+            <label for="m">M (średni)</label>
+            <input id="l" type="radio" name="size" value="l">
+            <label for="l">L (duży)</label>
+        </fieldset>
+        <div class="field">
+            <label for="quantity" class="field__label">Ilość</label>
+            <input name="quantity" id="quantity" type="number" placeholder="1"
+                   class="field__input <%= errors.quantity ? 'field__input-error' : '' %>"
+                   value="<%= values.quantity ?? '1' %>">
+            <small class="field__error-msg"><%= errors.quantity ?? '' %></small>
+        </div>
+        <fieldset class="form__fieldset">
+            <legend class="field__label">Dodatki</legend>
+            <input id="syrup" type="checkbox" name="extras" value="syrup">
+            <label for="syrup">Syrop</label>
+            <input id="vegan_milk" type="checkbox" name="extras" value="vegan_milk">
+            <label for="vegan_milk">Mleko roślinne</label>
+            <input id="extra_espresso" type="checkbox" name="extras" value="extra_espresso">
+            <label for="extra_espresso">Dodatkowe espresso</label>
+        </fieldset>
+        <div class="field">
+            <label for="time" class="field__label">Godzina odbioru (dziś)</label>
+            <select name="time" id="time" class="field__input <%= errors.time ? 'field__input-error' : '' %>">
+                <option value="" selected>-- Wybierz --</option>
+                <% for (const slot of hourSlots) { %>
+                    <option value="<%= slot %>" <%= values.time === slot ? 'selected' : '' %>><%= slot %></option>
+                <% } %>
+            </select>
+            <small class="field__error-msg"><%= errors.time ?? '' %></small>
+        </div>
+        <div class="field">
+            <label for="code" class="field__label">Kod rabatowy (opcjonalnie)</label>
+            <input name="code" id="code" type="text" placeholder="np. KAWA-2026"
+                   class="field__input  <%= errors.code ? 'field__input-error' : '' %>"
+                   value="<%= values.code ?? '' %>">
+            <small class="field__error-msg"><%= errors.code ?? '' %></small>
+        </div>
+        <button type="submit" class="btn btn--primary full-width">Złóż zamówienie</button>
+    </form>
+</section>
 <%- include('partials/footer.ejs') %>
 </body>
 </html>

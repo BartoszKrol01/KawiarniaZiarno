@@ -10,9 +10,9 @@ export const openHours = [
     {days: "Sobota - niedziela", from: parseToTime(_10_AM_MIN), to: parseToTime(_9_PM_MIN)},
 ];
 
-export function openHours30MinInterval() {
+export function openHoursIntervals(intervalMin) {
     let result = []
-    for (let i = _10_AM_MIN; i <= _9_PM_MIN; i+=30)
+    for (let i = _10_AM_MIN; i <= _9_PM_MIN; i+=intervalMin)
         result.push(parseToTime(i));
     return result;
 }

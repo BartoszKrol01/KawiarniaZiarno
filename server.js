@@ -32,3 +32,6 @@ app.listen(port, () => {
 });
 
 //todo: README.md
+//todo: refactor links
+//todo: open hours dependent on day of the week
+//todo: openHoursIntervals should cut unreachable hours (1h for reservation, 15min for takeaway
