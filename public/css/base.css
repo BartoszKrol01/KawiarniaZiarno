@@ -67,6 +67,7 @@ body {
     background-color: var(--bg);
     margin: 0;
     color: var(--text);
+    letter-spacing: 0.02em;
 }
 
 h2 {

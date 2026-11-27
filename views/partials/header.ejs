@@ -9,7 +9,7 @@
     <nav>
         <ul class="navigation">
             <% for (const link of Object.values(links)) { %>
-                <% if (link.key === 'contract' || link.key === 'takeaway_confirmation')
+                <% if (!link.label)
                     continue;
                 %>
                 <li class="<%= link.key === active ? 'active-nav-item' : '' %>"><a

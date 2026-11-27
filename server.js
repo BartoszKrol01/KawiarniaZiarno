@@ -35,3 +35,6 @@ app.listen(port, () => {
 //todo: refactor links
 //todo: open hours dependent on day of the week
 //todo: openHoursIntervals should cut unreachable hours (1h for reservation, 15min for takeaway
+//todo: takeaway-confirmation should use img instead of icon
+//todo: forms should use img cross instead of icon
+//todo: restyle contract link

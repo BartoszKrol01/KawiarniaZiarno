@@ -1,0 +1,59 @@
+.confirmation {
+    border: 1px solid var(--green);
+    padding: var(--space-3);
+    font-weight: bold;
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.receipt {
+    max-width: 600px;
+    margin: var(--space-3) auto var(--space-5);
+    border: 3px dotted var(--border);
+    background-color: var(--receipt-bg);
+    padding: var(--space-6);
+    font-size: var(--text-lg);
+
+}
+
+.receipt__title {
+    text-align: center;
+    font-weight: bold;
+
+}
+
+.receipt__meta {
+    text-align: center;
+}
+
+.receipt__items {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.receipt__items td {
+    padding-top: var(--space-3);
+}
+
+.receipt__items th {
+    text-align: start;
+    padding-top: var(--space-3);
+}
+
+.receipt_dotted-divider {
+    border: none;
+    border-top: 3px dotted var(--border);
+}
+
+.receipt__solid-divider {
+    border-top: 3px solid var(--brown);
+}
+
+.receipt__amount {
+    text-align: right;
+}
+
+.discount-text {
+    color: var(--success-text);
+}
+
