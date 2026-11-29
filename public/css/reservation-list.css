@@ -1,0 +1,46 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.header p {
+    font-size: var(--text-lg)
+}
+
+/*reservation card*/
+.card {
+    background-color: var(--card-hall-bg);
+    border-left: 6px solid var(--brown);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3) var(--space-4);
+    margin: 0 30% var(--space-3);
+}
+
+.card--garden {
+    background-color: var(--card-garden-bg);
+    border-left-color: var(--green);
+}
+
+.card p {
+    margin: var(--space-1) 0;
+}
+
+.card__badge {
+    color: var(--white);
+    background-color: var(--brown);
+    padding: 2px var(--space-2);
+    border-radius: 10px;
+    margin-left: var(--space-2);
+    vertical-align: middle;
+    font-size: var(--text-sm);
+}
+
+.card--garden .card__badge {
+    background-color: var(--green);
+}
+
+.card__note {
+    font-style: italic;
+    color: var(--text-muted);
+}

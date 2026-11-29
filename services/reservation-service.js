@@ -1,5 +1,6 @@
 import {MIN_RESERVATION_TIME_AHEAD} from "../config/open-hours.js";
 import {JsonRepository} from "../repositories/JsonRepository.js";
+import {locations} from "../config/location.js";
 
 const reservationRepository = new JsonRepository('reservation');
 await reservationRepository.init();
@@ -42,7 +43,21 @@ export async function createNewReservation(request) {
 }
 
 export function findAllReservations() {
-    return reservationRepository.findAll();
+    const records = reservationRepository.findAll()
+        .toSorted((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`))
+        .map(reservation => ({
+            name: reservation.name,
+            location: {
+                label: locations[reservation.location]?.label ?? reservation.location,
+                value: reservation.location,
+            },
+            date: reservation.date,
+            time: reservation.time,
+            people: reservation.numberOfPeople,
+            phone: reservation.phone,
+            note: reservation.note,
+        }));
+    return {total: records.length, records};
 }
 
 function isDateValid(dateText, timeText) {
@@ -51,7 +66,7 @@ function isDateValid(dateText, timeText) {
 
     const chosen = Temporal.PlainDateTime.from(`${dateText}T${timeText}`);
     const earliestPossibleDate = Temporal.Now.plainDateTimeISO().add({hours: MIN_RESERVATION_TIME_AHEAD});
-    return Temporal.PlainDateTime.compare(chosen, earliestPossibleDate)
+    return Temporal.PlainDateTime.compare(chosen, earliestPossibleDate) >= 0
 }
 
 function isPhoneValid(phone) {

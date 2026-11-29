@@ -53,8 +53,9 @@ styles: ['form'] }) %>
         </div>
         <fieldset class="form__fieldset">
             <legend class="field__label">Miejsce</legend>
-            <% for (const location of locations) { %>
-                <input id="<%= location.key %>" type="radio" name="location" value="<%= location.key %>" <%= location.default ? 'checked' : ''%>>
+            <% const selectedLocation = values.location ?? Object.values(locations).find(l => l.default)?.key; %>
+            <% for (const location of Object.values(locations)) { %>
+                <input id="<%= location.key %>" type="radio" name="location" value="<%= location.key %>" <%= location.key === selectedLocation ? 'checked' : '' %>>
                 <label for="<%= location.key %>"><%= location.label %></label>
             <% } %>
         </fieldset>

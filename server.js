@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import {openHours} from "./config/open-hours.js";
 import {links} from "./config/links.js";
-import {formatPrice} from "./utils/format.js";
+import {formatPrice, formatPeople} from "./utils/format.js";
 import reservationRoutes from "./routes/reservation-routes.js";
 import takeawayRoutes from "./routes/takeaway-routes.js";
 
@@ -18,6 +18,7 @@ app.use('/takeaway', takeawayRoutes);
 
 app.locals.links = links;
 app.locals.formatPrice = formatPrice;
+app.locals.formatPeople = formatPeople;
 
 app.get(links.start.href, (req, res) => {
     res.render('index', {openHours});

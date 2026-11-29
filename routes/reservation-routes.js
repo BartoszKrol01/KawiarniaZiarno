@@ -17,8 +17,7 @@ router.get('/', (req, res) => {
 })
 
 router.get('/list', (req, res) => {
-    console.log(findAllReservations());//todo: replace with real ejs view
-    res.render('reservation-list', {});
+    res.render('reservation-list', {reservations: findAllReservations()});
 });
 
 router.post('/', async (req, res) => {
