@@ -10,7 +10,7 @@ export class JsonRepository {
     constructor(name) {
         this.#name = name;
         this.#dataDirPath = path.join(import.meta.dirname, '..', 'data');
-        this.#filePath = path.join(this.#dataDirPath, this.#name);
+        this.#filePath = path.join(this.#dataDirPath, `${this.#name}.json`);
     }
 
     async init() {
@@ -19,6 +19,8 @@ export class JsonRepository {
             const json = await readFile(this.#filePath, 'utf8');
             this.#entities = JSON.parse(json);
         } catch (error) {
+            if (error.code !== 'ENOENT')
+                throw error;
             this.#entities = [];
         }
     }

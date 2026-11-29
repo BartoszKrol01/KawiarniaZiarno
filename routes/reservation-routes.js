@@ -29,7 +29,7 @@ router.post('/', async (req, res) => {
 
     await createNewReservation(req.body);
 
-    res.redirect(links.res_list.href)
+    res.redirect(links.resList.href)
 });
 
 export default router;

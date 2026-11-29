@@ -22,10 +22,6 @@ export function validateTakeawayOrder(data) {
         errors.code = '❌ Nieprawidłowy kod rabatowy (format: KAWA-1234)';
     }
 
-    const errorCount = Object.values(errors).length;
-    if (errorCount)
-        errors.general = `❌ Popraw zaznaczone pola${errorCount}, aby wykonać rezerwację.`;
-
     return errors;
 }
 
@@ -35,7 +31,7 @@ export async function createNewTakeawayOrder(request) {
         drink: request.drink,
         size: request.size,
         quantity: request.quantity,
-        extras: request.extras ?? [],
+        extras: [].concat(request.extras ?? []),
         code: request.code
     }
     return await takeawayRepository.save(takeawayOrder);
@@ -48,17 +44,17 @@ export async function findTakeawayOrder(id) {
         throw new ApplicationError(404, 'Nie znaleziono zamówienia', `Zamówienie o numerze ${id} nie zostało znalezione.`)
     const drink = menu[takeawayOrder.drink];
     const size = sizes[takeawayOrder.size];
-    const price_per_piece = drink.base_price * size.multiplier;
+    const pricePerPiece = drink.basePrice * size.multiplier;
     const quantity = takeawayOrder.quantity;
-    const drink_sum = price_per_piece * quantity;
+    const drinkSum = pricePerPiece * quantity;
     const extras = takeawayOrder.extras.map(key => {
         const menuItem = menu[key]
         return {
             label: menuItem.label,
-            sum: menuItem.base_price * quantity
+            sum: menuItem.basePrice * quantity
         }
     })
-    const sum = drink_sum + extras.reduce((acc, extra) => acc + extra.sum, 0);
+    const sum = drinkSum + extras.reduce((acc, extra) => acc + extra.sum, 0);
 
     const discounts = [];
     let toPay = sum;
@@ -76,14 +72,14 @@ export async function findTakeawayOrder(id) {
     }
     return {
         id: `Z-${String(takeawayOrder.id).padStart(4, '0')}`,
-        drink: {label: drink.label, base_price: drink.base_price, sum: drink_sum, price_per_piece: price_per_piece},
+        drink: {label: drink.label, basePrice: drink.basePrice, sum: drinkSum, pricePerPiece},
         size,
         quantity,
         extras,
         time: takeawayOrder.time,
         sum,
         charge: roundToGrosz(toPay),
-        discounts: discounts
+        discounts
     }
 }
 

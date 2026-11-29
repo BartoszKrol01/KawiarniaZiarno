@@ -38,11 +38,11 @@
     background-color: var(--brown);
 }
 
-.active-nav-item {
+.navigation__item--active {
     border-bottom: 3px solid var(--text-light);
 }
 
-.active-nav-item a {
+.navigation__item--active a {
     color: var(--text-light);
     font-weight: bold;
 }

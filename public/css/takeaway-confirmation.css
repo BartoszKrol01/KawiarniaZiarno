@@ -40,7 +40,7 @@
     padding-top: var(--space-3);
 }
 
-.receipt_dotted-divider {
+.receipt__dotted-divider {
     border: none;
     border-top: 3px dotted var(--border);
 }
@@ -53,7 +53,7 @@
     text-align: right;
 }
 
-.discount-text {
+.receipt__discount {
     color: var(--success-text);
 }
 

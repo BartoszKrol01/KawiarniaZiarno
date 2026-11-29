@@ -44,7 +44,7 @@
 }
 
 /*form validation*/
-.field__input-error {
+.field__input--error {
     color: var(--error);
     background-color: var(--error-bg);
     border: 2px solid var(--error);

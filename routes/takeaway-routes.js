@@ -24,7 +24,6 @@ router.post('/', async (req, res) => {
         return res.status(400).render('takeaway',
             {errors, values: req.body});
     const savedTakeawayOrder = await createNewTakeawayOrder(req.body);
-    console.log(savedTakeawayOrder);
     res.redirect(`${links.takeaway.href}/${savedTakeawayOrder.id}`);
 })
 

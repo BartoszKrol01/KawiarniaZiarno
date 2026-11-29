@@ -12,7 +12,7 @@
                 <% if (!link.label)
                     continue;
                 %>
-                <li class="<%= link.key === active ? 'active-nav-item' : '' %>"><a
+                <li class="<%= link.key === active ? 'navigation__item--active' : '' %>"><a
                             href="<%= link.href %>"><%= link.label %></a></li>
             <% } %>
         </ul>

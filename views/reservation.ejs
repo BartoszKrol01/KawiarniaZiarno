@@ -13,13 +13,13 @@ styles: ['form'] }) %>
         <div class="field">
             <label for="name" class="field__label">Imię i nazwisko</label>
             <input name="name" id="name" type="text" placeholder="np. Jan Kowalski"
-                   class="field__input <%= errors.name ? 'field__input-error' : '' %>" value="<%= values.name ?? '' %>">
+                   class="field__input <%= errors.name ? 'field__input--error' : '' %>" value="<%= values.name ?? '' %>">
             <small class="field__error-msg"><%= errors.name ?? '' %></small>
         </div>
         <div class="field">
             <label for="phone" class="field__label">Telefon</label>
             <input name="phone" id="phone" type="tel" placeholder="np. 123 456 789"
-                   class="field__input <%= errors.phone ? 'field__input-error' : '' %>"
+                   class="field__input <%= errors.phone ? 'field__input--error' : '' %>"
                    value="<%= values.phone ?? '' %>">
             <small class="field__error-msg"><%= errors.phone ?? '' %></small>
         </div>
@@ -28,13 +28,13 @@ styles: ['form'] }) %>
                 <div class="field">
                     <label for="date" class="field__label">Data</label>
                     <input name="date" id="date" type="date"
-                           class="field__input <%= errors.date ? 'field__input-error' : '' %>"
+                           class="field__input <%= errors.date ? 'field__input--error' : '' %>"
                            value="<%= values.date ?? '' %>">
                 </div>
                 <div class="field">
                     <label for="time" class="field__label">Godzina</label>
                     <select name="time" id="time"
-                            class="field__input <%= errors.date ? 'field__input-error' : '' %>">
+                            class="field__input <%= errors.date ? 'field__input--error' : '' %>">
                         <option value="" selected>-- Wybierz --</option>
                         <% for (const slot of hourSlots) { %>
                             <option value="<%= slot %>" <%= values.time === slot ? 'selected' : '' %>><%= slot %></option>
@@ -47,7 +47,7 @@ styles: ['form'] }) %>
         <div class="field">
             <label for="people" class="field__label">Liczba osób</label>
             <input name="people" id="people" type="number"
-                   class="field__input <%= errors.people ? 'field__input-error' : '' %>"
+                   class="field__input <%= errors.people ? 'field__input--error' : '' %>"
                    value="<%= values.people ?? '2' %>">
             <small class="field__error-msg"><%= errors.people ?? '' %></small>
         </div>
@@ -62,7 +62,7 @@ styles: ['form'] }) %>
         <div class="field">
             <label for="note" class="field__label">Uwagi (opcjonalnie)</label>
             <textarea name="note" id="note" placeholder="np. krzesełko dla dziecka"
-                      class="field__input <%= errors.note ? 'field__input-error' : '' %>"><%= values.note ?? '' %></textarea>
+                      class="field__input <%= errors.note ? 'field__input--error' : '' %>"><%= values.note ?? '' %></textarea>
             <small class="note">max 150 znaków</small>
             <small class="field__error-msg"><%= errors.note ?? '' %></small>
         </div>

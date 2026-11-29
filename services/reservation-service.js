@@ -22,10 +22,6 @@ export function validateReservation(data) {
     if (data.note?.trim().length > 150)
         errors.note = '❌ Maksymalna ilość znaków to 150.'
 
-    const errorCount = Object.values(errors).length;
-    if (errorCount)
-        errors.general = `❌ Popraw zaznaczone pola${errorCount}, aby wykonać rezerwację.`;
-
     return errors;
 }
 
