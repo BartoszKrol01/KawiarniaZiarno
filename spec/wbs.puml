@@ -1,0 +1,47 @@
+@startwbs wbs
+title WBS - KawiarniaZiarno - ćwiczenia 4 TIN
+
+<style>
+wbsDiagram {
+  node {
+    Padding 6
+    Margin 4
+    RoundCorner 8
+    FontSize 12
+  }
+  :depth(0) {
+    BackgroundColor #6b4226
+    FontColor white
+    FontSize 15
+  }
+  :depth(1) {
+    FontStyle bold
+  }
+}
+</style>
+
+* Kawiarnia Ziarno – backend
+
+'===================== 1. PODSTAWY =====================
+**[#e8e8e8] 1. Podstawy aplikacji
+***[#e8e8e8] 1.1 Postawienie projektu\n(Node, Express, EJS, Git)
+***[#d9ead3] 1.2 Strona główna, regulamin\ni wspólny wygląd stron (a)
+***[#e8e8e8] 1.3 Zapis danych w pliku
+***[#e6d9f2] 1.4 Logowanie żądań (e)
+
+'===================== 2. REZERWACJA (b + c) =====================
+**[#cfe2f3] 2. Rezerwacja stolika (b + c)
+***[#cfe2f3] 2.1 Formularz rezerwacji
+***[#cfe2f3] 2.2 Sprawdzanie rezerwacji\ni komunikaty błędów (c)
+***[#cfe2f3] 2.3 Zapis rezerwacji\ni lista „Twoje rezerwacje” (b)
+
+'===================== 3. ZAMÓWIENIE (d) =====================
+**[#fce5cd] 3. Zamówienie na wynos (d)
+***[#fce5cd] 3.1 Formularz zamówienia\nze sprawdzaniem
+***[#fce5cd] 3.2 Wyliczenie ceny i paragon
+
+'===================== 4. ODDANIE =====================
+**[#e8e8e8] 4. Oddanie
+***[#e8e8e8] 4.1 Strony błędów, testy i oddanie
+
+@endwbs

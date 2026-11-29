@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<%- include('partials/head.ejs', {
+title: 'Regulamin',
+description: 'Regulamin korzystania ze strony internetowej Kawiarnia Ziarno',
+styles: ['contract'] }) %>
+<body>
+<%- include('partials/header.ejs', {active: undefined, subheader: 'Regulamin rezerwacji i zamówień'}) %>
+<section class="contract">
+    <h2>Regulamin rezerwacji i zamówień</h2>
+    <p class="muted">Obowiązuje od 1 grudnia 2026 r.</p>
+    <h3>§1. Postanowienia ogólne</h3>
+    <ol>
+        <li>Regulamin określa zasady rezerwacji stolików i składania zamówień na wynos przez stronę internetową Kawiarni
+            Ziarno, ul. Kawowa 12, Warszawa.
+        </li>
+        <li>Kawiarnia jest otwarta codziennie w godzinach 10:00–21:00.</li>
+        <li>Złożenie rezerwacji lub zamówienia oznacza akceptację regulaminu.</li>
+    </ol>
+    <h3>§2. Rezerwacja stolika</h3>
+    <ol>
+        <li>Rezerwacji można dokonać z co najmniej godzinnym wyprzedzeniem i nie wcześniej niż 60 dni przed planowaną
+            wizytą.
+        </li>
+        <li>Stoliki rezerwujemy w godzinach 10:00–20:00, co 30 minut.</li>
+        <li>Jedna rezerwacja obejmuje od 1 do 8 osób. Rezerwacje dla większych grup przyjmujemy telefonicznie.</li>
+        <li>Przy rezerwacji podaje się imię i nazwisko, numer telefonu, datę, godzinę, liczbę osób i miejsce: salę
+            główną lub ogródek. Ogródek jest czynny od maja do września; przy złej pogodzie możemy zaproponować stolik w
+            sali głównej.
+        </li>
+        <li>Do rezerwacji można dodać uwagi (do 150 znaków). Spełniamy je w miarę możliwości.</li>
+        <li>Po przyjęciu rezerwacji gość otrzymuje jej numer (np. R-0007).</li>
+        <li>Stolik czeka na gości 15 minut od zarezerwowanej godziny. Po tym czasie rezerwacja wygasa.</li>
+        <li>Rezerwację można odwołać telefonicznie pod numerem 22 123 45 67.</li>
+    </ol>
+    <h3>§3. Zamówienia na wynos</h3>
+    <ol>
+        <li>Zamówienia na wynos przyjmujemy wyłącznie z odbiorem tego samego dnia, w godzinach 10:00–20:45, co 15
+            minut.
+        </li>
+        <li>Godzinę odbioru wybiera się co najmniej 15 minut od chwili złożenia zamówienia.</li>
+        <li>Jedno zamówienie obejmuje od 1 do 10 napojów jednego rodzaju i rozmiaru.</li>
+        <li>Ceny napojów, rozmiarów i dodatków są podane w cenniku na stronie zamówienia. Cena podana na paragonie jest
+            ceną ostateczną.
+        </li>
+        <li>Po złożeniu zamówienia gość otrzymuje jego numer (np. Z-0012), który należy podać przy odbiorze.</li>
+        <li>Płatność następuje przy odbiorze, gotówką lub kartą.</li>
+        <li>Zamówienie nieodebrane w ciągu 30 minut od wybranej godziny może zostać anulowane.</li>
+    </ol>
+    <h3>§4. Rabaty</h3>
+    <ol>
+        <li>Promocja poranna: przy odbiorze zamówienia przed godziną 11:00 przysługuje rabat 15%.</li>
+        <li>Kod rabatowy w formacie KAWA-1234 uprawnia do rabatu 10%. Do jednego zamówienia można użyć jednego kodu.
+        </li>
+        <li>Rabaty łączą się: rabat z kodu liczony jest od kwoty po rabacie porannym.</li>
+    </ol>
+    <h3>§5. Dane osobowe</h3>
+    <ol>
+        <li>Imię, nazwisko i numer telefonu wykorzystujemy wyłącznie do obsługi rezerwacji i kontaktu w jej sprawie.
+        </li>
+        <li>Dane nie są przekazywane innym podmiotom.</li>
+    </ol>
+    <h3>§6. Postanowienia końcowe</h3>
+    <ol>
+        <li>W sprawach nieuregulowanych regulaminem prosimy o kontakt: tel. 22 123 45 67.</li>
+        <li>Kawiarnia może zmienić regulamin. Zmiany nie dotyczą rezerwacji i zamówień przyjętych wcześniej.</li>
+    </ol>
+</section>
+<%- include('partials/footer.ejs') %>
+</body>
+</html>

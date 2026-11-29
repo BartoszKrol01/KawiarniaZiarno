@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<%- include('partials/head.ejs', {
+title: 'Twoje rezerwacje',
+description: 'Lista rezerwacji użytkownika w Kawiarni Ziarno',
+styles: ['reservation-list'] }) %>
+<body>
+<%- include('partials/header.ejs', {active: links.resList.key, subheader: 'Zarezerwuj stolik online'}) %>
+<section>
+    <div class="header">
+        <h2>Twoje rezerwacje</h2>
+        <p class="total"><%= reservations.total %></p>
+    </div>
+    <% if (reservations.total === 0) { %>
+        <p>Nie masz jeszcze żadnych rezerwacji.</p>
+        <a class="btn btn--primary" href="/reservation">Zarezerwuj stolik</a>
+    <% } %>
+    <% for (const r of reservations.records) { %>
+        <% const garden = r.location.value === 'garden' %>
+        <div class="card <%= garden ? 'card--garden' : '' %>">
+            <h3><%= r.name %><span class="card__badge"><%= r.location.label %></span></h3>
+            <p>📅<%= r.date %>, godz. <%= r.time %></p>
+            <p>📞<%= r.phone %></p>
+            <p>👥 <%= formatPeople(r.people) %></p>
+            <% if (r.note?.trim()) { %>
+                <p class="card__note">„<%= r.note %>”</p>
+            <% } %>
+        </div>
+    <% } %>
+</section>
+<%- include('partials/footer.ejs') %>
+</body>
+</html>

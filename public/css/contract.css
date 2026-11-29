@@ -1,0 +1,7 @@
+.contract ol {
+    padding-left: var(--space-4);
+}
+
+.contract ol li {
+    margin: var(--space-1) 0;
+}

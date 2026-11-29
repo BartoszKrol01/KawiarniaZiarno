@@ -1,0 +1,21 @@
+/*button*/
+.btn {
+    cursor: pointer;
+    padding: var(--space-3) var(--space-5);
+    font-weight: bold;
+    font-size: var(--text-lg);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--brown);
+    display: inline-block;
+}
+
+.btn--primary {
+    background-color: var(--brown);
+    color: var(--white);
+}
+
+.btn--secondary {
+    background-color: var(--text-light);
+    color: var(--brown);
+}

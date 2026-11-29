@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<%- include('partials/head', {
+title: 'Strona główna',
+description: 'Strona główna kawiarni ziarno ze zdjęciem i godzinami otwarcia',
+styles: ['home'] }) %>
+<body>
+<%- include('partials/header', {active: links.start.key, subheader: 'Kawa, ciasto i chwila spokoju'}) %>
+<main>
+    <section>
+        <h2>Witamy w Kawiarni Ziarno</h2>
+        <div class="hero">
+            <img src="/img/interior.jpg" alt="Widok wnętrza rozświetlonej sali głównej kawiarni ze stolikami i ladą">
+            <div>
+                <p>Parzymy kawę z ziaren palonych w małej palarni pod Warszawą. Do tego domowe ciasta i ogródek otwarty
+                    od maja do września.</p>
+                <a class="btn btn--primary" href="<%= links.res.href %>">Zarezerwuj stolik</a>
+                <a class="btn btn--secondary" href="<%= links.takeaway.href %>">Zamów na wynos</a>
+            </div>
+        </div>
+    </section>
+    <section>
+        <h2>Godziny otwarcia</h2>
+        <ul class="open-hours">
+            <% for (const openHour of openHours) { %>
+                <li><span><%= openHour.days %></span><span><%= openHour.from %> - <%= openHour.to %></span></li>
+            <% } %>
+        </ul>
+        <p class="muted">Rezerwacje przyjmujemy online z co najmniej godzinnym wyprzedzeniem.</p>
+    </section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

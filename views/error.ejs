@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pl">
+<%- include('partials/head.ejs', {
+title: 'Błąd',
+description: 'Strona informująca o wystąpieniu błędu',
+styles: ['error'] }) %>
+<body>
+<%- include('partials/header.ejs', {active: undefined, subheader: 'Zarezerwuj stolik online'}) %>
+<section class="error-page">
+    <p class="error-page__status"><%= error.status %></p>
+    <h2><%= error.message %></h2>
+    <p class="muted"> <%= error.detail %></p>
+    <a class="btn btn--primary" href="<%= links.start.href %>">Wróć na stronę główną</a>
+</section>
+<%- include('partials/footer.ejs') %>
+</body>
+</html>

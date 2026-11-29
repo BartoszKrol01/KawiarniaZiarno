@@ -1,0 +1,1 @@
+źródło obrazu z wnętrza: https://domartstyl.com/blog/jak-urzadzic-kawiarnie-ktora-podbije-instagram/?srsltid=AYCX9vL2yFYRazBs-6lsa7KBLLsTWY_XxETq8W64hHywboLqVFi2usgO

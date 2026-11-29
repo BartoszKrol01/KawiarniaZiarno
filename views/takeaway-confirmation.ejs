@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<%- include('partials/head.ejs', {
+title: 'Paragon zamówienia',
+description: 'Paragon zamówienia na wynos w Kawiarni Ziarno',
+styles: ['takeaway-confirmation']}) %>
+<body>
+<%- include('partials/header.ejs', {active: links.takeaway.key, subheader: 'Twoja kawa już się parzy'}) %>
+<section>
+    <h2>Zamówienie przyjęte</h2>
+    <p class="confirmation">Zamówienie przyjęte - będzie gotowe na wybraną godzinę.</p>
+
+    <div class="receipt">
+        <h3 class="receipt__title">☕ Kawiarnia Ziarno</h3>
+        <p class="receipt__meta">Zamówienie nr <strong><%= order.id %></strong><br>Odbiór dziś o
+            <strong><%= order.time %></strong></p>
+
+        <hr class="receipt__dotted-divider">
+        <table class="receipt__items">
+            <tbody>
+            <tr>
+                <td><%= order.quantity %> × <%= order.drink.label %> (<%= order.size.label %>)</td>
+                <td class="receipt__amount"><%= formatPrice(order.drink.sum) %></td>
+            </tr>
+            <tr>
+                <td class="muted padding-left"><%= formatPrice(order.drink.basePrice) %> x <%= order.size.multiplier %>
+                    = <%= formatPrice(order.drink.pricePerPiece) %>
+                    /szt.
+                </td>
+            </tr>
+            <% for (const extra of order.extras) { %>
+                <tr>
+                    <td><%= order.quantity %> x <%= extra.label %></td>
+                    <td class="receipt__amount"><%= formatPrice(extra.sum) %></td>
+                </tr>
+            <% } %>
+            <tr>
+                <td><strong>Suma</strong></td>
+                <td class="receipt__amount"><%= formatPrice(order.sum) %></td>
+            </tr>
+            <% for (const discount of order.discounts) { %>
+                <tr>
+                    <td class="receipt__discount padding-left"><%= discount.label %> −<%= discount.percent %>%</td>
+                    <td class="receipt__discount receipt__amount">−<%= formatPrice(discount.discount) %></td>
+                </tr>
+            <% } %>
+            </tbody>
+            <tfoot class="receipt__solid-divider">
+            <tr>
+                <th>Do zapłaty</th>
+                <td class="receipt__amount"><%= formatPrice(order.charge) %></td>
+            </tr>
+            </tfoot>
+        </table>
+        <hr class="receipt__dotted-divider">
+        <p class="muted align-center">Płatność przy odbiorze, Dziękujemy!</p>
+    </div>
+
+    <a class="btn btn--secondary" href="<%= links.takeaway.href %>">Nowe zamówienie</a>
+</section>
+<%- include('partials/footer.ejs') %>
+</body>
+</html>
