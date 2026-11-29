@@ -1,5 +1,6 @@
 import {JsonRepository} from "../repositories/JsonRepository.js";
 import {menu, sizes, MORNING_DISCOUNT, CODE_DISCOUNT} from "../config/menu.js";
+import {ApplicationError} from "../errors/ApplicationError.js";
 
 const takeawayRepository = new JsonRepository('takeaway');
 await takeawayRepository.init();
@@ -43,6 +44,8 @@ export async function createNewTakeawayOrder(request) {
 export async function findTakeawayOrder(id) {
     id = Number(id);
     const takeawayOrder = takeawayRepository.findById(id);
+    if (!takeawayOrder)
+        throw new ApplicationError(404, 'Nie znaleziono zamówienia', `Zamówienie o numerze ${id} nie zostało znalezione.`)
     const drink = menu[takeawayOrder.drink];
     const size = sizes[takeawayOrder.size];
     const price_per_piece = drink.base_price * size.multiplier;

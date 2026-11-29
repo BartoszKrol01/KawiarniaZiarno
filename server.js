@@ -4,9 +4,10 @@ import path from 'node:path';
 import {openHours} from "./config/open-hours.js";
 import {links} from "./config/links.js";
 import {formatPrice, formatPeople} from "./utils/format.js";
-import {middlewareLogger} from "./middleware/logger.js";
+import {middlewareLogger} from "./logger/logger.js";
 import reservationRoutes from "./routes/reservation-routes.js";
 import takeawayRoutes from "./routes/takeaway-routes.js";
+import {errorHandler, handleNotFound} from "./errors/error-handler.js";
 
 const app = express();
 app.use(express.urlencoded({extended: false}));
@@ -29,6 +30,9 @@ app.get(links.start.href, (req, res) => {
 app.get(links.contract.href, (req, res) => {
     res.render('contract', {});
 });
+
+app.use(handleNotFound);
+app.use(errorHandler);
 
 const port = 3000;
 app.listen(port, () => {

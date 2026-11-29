@@ -13,7 +13,7 @@ styles: ['reservation-list'] }) %>
     </div>
     <% if (reservations.total === 0) { %>
         <p>Nie masz jeszcze żadnych rezerwacji.</p>
-        <a class="btn btn--primary">Zarezerwuj stolik</a>
+        <a class="btn btn--primary" href="/reservation">Zarezerwuj stolik</a>
     <% } %>
     <% for (const r of reservations.records) { %>
         <% const garden = r.location.value === 'garden' %>
