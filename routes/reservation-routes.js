@@ -1,24 +1,34 @@
 import express from 'express';
-import {validateReservation} from "../services/reservation-service.js";
+import {validateReservation, createNewReservation, findAllReservations} from "../services/reservation-service.js";
 import {openHoursIntervals} from "../config/open-hours.js";
 import {links} from "../config/links.js";
+import {locations} from "../config/location.js";
 
 const router = express.Router();
 
+router.use((req, res, next) => {
+    res.locals.hourSlots = openHoursIntervals(30);
+    res.locals.locations = locations;
+    next();
+})
+
 router.get('/', (req, res) => {
-    res.render('reservation', {hourSlots: openHoursIntervals(30), errors: {}, values: {}});
+    res.render('reservation', {errors: {}, values: {}});
 })
 
 router.get('/list', (req, res) => {
+    console.log(findAllReservations());//todo: replace with real ejs view
     res.render('reservation-list', {});
 });
 
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
     const errors = validateReservation(req.body);
 
     if (Object.keys(errors).length)
         return res.status(400).render('reservation',
-            {hourSlots: openHoursIntervals(30), errors, values: req.body});
+            {errors, values: req.body});
+
+    await createNewReservation(req.body);
 
     res.redirect(links.res_list.href)
 });

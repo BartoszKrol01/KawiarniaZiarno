@@ -11,21 +11,22 @@ styles: ['form'] }) %>
     <form class="form" autocomplete="off" novalidate method="POST">
         <div class="field">
             <label for="drink" class="field__label">Napój</label>
-            <select name="drink" id="drink" class="field__input">
-                <option value="" selected>-- Wybierz napój --</option>
+            <select name="drink" id="drink" class="field__input <%= errors.drink ? 'field__input-error' : '' %>">
+                <option value="" <%= !values.drink ? 'selected' : '' %>>-- Wybierz napój --</option>
                 <% for (const menuItem of Object.values(menu).filter(i => !i.extra)) { %>
-                    <option value="<%= menuItem.name %>"><%= menuItem.label %></option>
+                    <option value="<%= menuItem.key %>" <%= values.drink === menuItem.key ? 'selected' : '' %>><%= menuItem.label %></option>
                 <% } %>
             </select>
+            <small class="field__error-msg"><%= errors.drink ?? '' %></small>
         </div>
         <fieldset class="form__fieldset">
             <legend class="field__label">Rozmiar</legend>
-            <input id="s" type="radio" name="size" value="s" checked>
-            <label for="s">S (mały)</label>
-            <input id="m" type="radio" name="size" value="m">
-            <label for="m">M (średni)</label>
-            <input id="l" type="radio" name="size" value="l">
-            <label for="l">L (duży)</label>
+            <% const selectedSize = values.size ?? Object.values(sizes)[0].key; %>
+            <% for (const size of Object.values(sizes)) { %>
+                <input id="size-<%= size.key %>" type="radio" name="size" value="<%= size.key %>"
+                        <%= size.key === selectedSize ? 'checked' : '' %>>
+                <label for="size-<%= size.key %>"><%= size.label %></label>
+            <% } %>
         </fieldset>
         <div class="field">
             <label for="quantity" class="field__label">Ilość</label>
@@ -36,17 +37,17 @@ styles: ['form'] }) %>
         </div>
         <fieldset class="form__fieldset">
             <legend class="field__label">Dodatki</legend>
-            <input id="syrup" type="checkbox" name="extras" value="syrup">
-            <label for="syrup">Syrop</label>
-            <input id="vegan_milk" type="checkbox" name="extras" value="vegan_milk">
-            <label for="vegan_milk">Mleko roślinne</label>
-            <input id="extra_espresso" type="checkbox" name="extras" value="extra_espresso">
-            <label for="extra_espresso">Dodatkowe espresso</label>
+            <% const selectedExtras = [].concat(values.extras ?? []); %>
+            <% for (const extra of Object.values(menu).filter(i => i.extra)) { %>
+                <input id="extra-<%= extra.key %>" type="checkbox" name="extras" value="<%= extra.key %>"
+                        <%= selectedExtras.includes(extra.key) ? 'checked' : '' %>>
+                <label for="extra-<%= extra.key %>"><%= extra.label %></label>
+            <% } %>
         </fieldset>
         <div class="field">
             <label for="time" class="field__label">Godzina odbioru (dziś)</label>
             <select name="time" id="time" class="field__input <%= errors.time ? 'field__input-error' : '' %>">
-                <option value="" selected>-- Wybierz --</option>
+                <option value="" <%= !values.time ? 'selected' : '' %>>-- Wybierz --</option>
                 <% for (const slot of hourSlots) { %>
                     <option value="<%= slot %>" <%= values.time === slot ? 'selected' : '' %>><%= slot %></option>
                 <% } %>

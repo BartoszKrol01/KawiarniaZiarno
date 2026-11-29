@@ -20,35 +20,35 @@ styles: ['takeaway-confirmation']}) %>
             <tbody>
             <tr>
                 <td><%= order.quantity %> × <%= order.drink.label %> (<%= order.size.label %>)</td>
-                <td class="receipt__amount"><%= order.drink.sum %></td>
+                <td class="receipt__amount"><%= formatPrice(order.drink.sum) %></td>
             </tr>
             <tr>
-                <td class="muted padding-left"><%= order.drink.base_price %> x <%= order.size.multiplier %>
-                    = <%= order.drink.price_per_piece %>
+                <td class="muted padding-left"><%= formatPrice(order.drink.base_price) %> x <%= order.size.multiplier %>
+                    = <%= formatPrice(order.drink.price_per_piece) %>
                     /szt.
                 </td>
             </tr>
             <% for (const extra of order.extras) { %>
                 <tr>
                     <td><%= order.quantity %> x <%= extra.label %></td>
-                    <td class="receipt__amount"><%= extra.sum %></td>
+                    <td class="receipt__amount"><%= formatPrice(extra.sum) %></td>
                 </tr>
             <% } %>
             <tr>
                 <td><strong>Suma</strong></td>
-                <td class="receipt__amount"><%= order.sum %></td>
+                <td class="receipt__amount"><%= formatPrice(order.sum) %></td>
             </tr>
             <% for (const discount of order.discounts) { %>
                 <tr>
                     <td class="discount-text padding-left"><%= discount.label %> −<%= discount.percent %>%</td>
-                    <td class="discount-text receipt__amount">−<%= discount.discount %></td>
+                    <td class="discount-text receipt__amount">−<%= formatPrice(discount.discount) %></td>
                 </tr>
             <% } %>
             </tbody>
             <tfoot class="receipt__solid-divider">
             <tr>
                 <th>Do zapłaty</th>
-                <td class="receipt__amount"><%= order.charge %></td>
+                <td class="receipt__amount"><%= formatPrice(order.charge) %></td>
             </tr>
             </tfoot>
         </table>

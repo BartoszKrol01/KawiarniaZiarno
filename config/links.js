@@ -3,6 +3,5 @@ export const links = {
     res: {key: "res", href: "/reservation", label: "Rezerwacja stolika"},
     res_list: {key: "res_list", href: "/reservation/list", label: "Twoje rezerwacje"},
     takeaway: {key: "takeaway", href: "/takeaway", label: "Zamówienie na wynos"},
-    contract: {key: "contract", href: "/contract"},
-    takeaway_confirmation: {key: "takeaway_confirmation", href: "/takeaway/confirmation"}
+    contract: {key: "contract", href: "/contract"}
 };

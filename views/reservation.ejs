@@ -46,17 +46,17 @@ styles: ['form'] }) %>
         </div>
         <div class="field">
             <label for="people" class="field__label">Liczba osób</label>
-            <input name="people" id="people" type="number" placeholder="2"
+            <input name="people" id="people" type="number"
                    class="field__input <%= errors.people ? 'field__input-error' : '' %>"
-                   value="<%= values.people ?? '' %>">
+                   value="<%= values.people ?? '2' %>">
             <small class="field__error-msg"><%= errors.people ?? '' %></small>
         </div>
         <fieldset class="form__fieldset">
             <legend class="field__label">Miejsce</legend>
-            <input id="main-hall" type="radio" name="location" value="main-hall" checked>
-            <label for="main-hall">Sala główna</label>
-            <input id="garden" type="radio" name="location" value="garden">
-            <label for="garden">Ogródek</label>
+            <% for (const location of locations) { %>
+                <input id="<%= location.key %>" type="radio" name="location" value="<%= location.key %>" <%= location.default ? 'checked' : ''%>>
+                <label for="<%= location.key %>"><%= location.label %></label>
+            <% } %>
         </fieldset>
         <div class="field">
             <label for="note" class="field__label">Uwagi (opcjonalnie)</label>

@@ -1,4 +1,8 @@
 import {MIN_RESERVATION_TIME_AHEAD} from "../config/open-hours.js";
+import {JsonRepository} from "../repositories/JsonRepository.js";
+
+const reservationRepository = new JsonRepository('reservation');
+await reservationRepository.init();
 
 export function validateReservation(data) {
     const errors = {};
@@ -22,6 +26,23 @@ export function validateReservation(data) {
         errors.general = `❌ Popraw zaznaczone pola${errorCount}, aby wykonać rezerwację.`;
 
     return errors;
+}
+
+export async function createNewReservation(request) {
+    const reservation = {
+        name: request.name,
+        location: request.location,
+        date: request.date,
+        time: request.time,
+        numberOfPeople: request.people,
+        phone: request.phone,
+        note: request.note,
+    }
+    await reservationRepository.save(reservation);
+}
+
+export function findAllReservations() {
+    return reservationRepository.findAll();
 }
 
 function isDateValid(dateText, timeText) {

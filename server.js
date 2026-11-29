@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import {openHours} from "./config/open-hours.js";
 import {links} from "./config/links.js";
+import {formatPrice} from "./utils/format.js";
 import reservationRoutes from "./routes/reservation-routes.js";
 import takeawayRoutes from "./routes/takeaway-routes.js";
 
@@ -10,16 +11,16 @@ const app = express();
 app.use(express.urlencoded({extended: false}));
 app.use(express.static(path.join(import.meta.dirname, 'public')));
 app.set('view engine', 'ejs');
-app.set('views', path.join(path.join(import.meta.dirname, 'views')));
+app.set('views', path.join(import.meta.dirname, 'views'));
 
 app.use("/reservation", reservationRoutes);
 app.use('/takeaway', takeawayRoutes);
 
 app.locals.links = links;
-app.locals.openHours = openHours;
+app.locals.formatPrice = formatPrice;
 
 app.get(links.start.href, (req, res) => {
-    res.render('index', {});
+    res.render('index', {openHours});
 });
 
 app.get(links.contract.href, (req, res) => {
@@ -38,3 +39,4 @@ app.listen(port, () => {
 //todo: takeaway-confirmation should use img instead of icon
 //todo: forms should use img cross instead of icon
 //todo: restyle contract link
+//todo: handle 404
