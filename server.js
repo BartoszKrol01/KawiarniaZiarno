@@ -4,11 +4,13 @@ import path from 'node:path';
 import {openHours} from "./config/open-hours.js";
 import {links} from "./config/links.js";
 import {formatPrice, formatPeople} from "./utils/format.js";
+import {middlewareLogger} from "./middleware/logger.js";
 import reservationRoutes from "./routes/reservation-routes.js";
 import takeawayRoutes from "./routes/takeaway-routes.js";
 
 const app = express();
 app.use(express.urlencoded({extended: false}));
+app.use(middlewareLogger);
 app.use(express.static(path.join(import.meta.dirname, 'public')));
 app.set('view engine', 'ejs');
 app.set('views', path.join(import.meta.dirname, 'views'));
