@@ -5,7 +5,7 @@ title: 'Paragon zamówienia',
 description: 'Paragon zamówienia na wynos w Kawiarni Ziarno',
 styles: ['takeaway-confirmation']}) %>
 <body>
-<%- include('partials/header.ejs', {active: links.takeaway.key, subheader: 'Twoja kawa już się parzy'}) %>
+<%- include('partials/header.ejs', {active: links.order.key, subheader: 'Twoja kawa już się parzy'}) %>
 <section>
     <h2>Zamówienie przyjęte</h2>
     <p class="confirmation">Zamówienie przyjęte - będzie gotowe na wybraną godzinę.</p>
@@ -56,7 +56,7 @@ styles: ['takeaway-confirmation']}) %>
         <p class="muted align-center">Płatność przy odbiorze, Dziękujemy!</p>
     </div>
 
-    <a class="btn btn--secondary" href="<%= links.takeaway.href %>">Nowe zamówienie</a>
+    <a class="btn btn--secondary" href="<%= links.order.href %>">Nowe zamówienie</a>
 </section>
 <%- include('partials/footer.ejs') %>
 </body>

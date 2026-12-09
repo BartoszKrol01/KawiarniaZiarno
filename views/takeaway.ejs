@@ -3,65 +3,60 @@
 <%- include('partials/head.ejs', {
 title: 'Zamówienie na wynos',
 description: 'Formularz służący do zamawiania kawy online w Kawiarni Ziarno',
-styles: ['form'] }) %>
+styles: ['form'],
+scripts: ['takeaway-form'] }) %>
 <body>
-<%- include('partials/header.ejs', {active: links.takeaway.key, subheader: 'Zamów kawę i odbierz bez kolejki'}) %>
+<%- include('partials/header.ejs', {active: links.order.key, subheader: 'Zamów kawę i odbierz bez kolejki'}) %>
 <section>
     <h2>Zamówienie na wynos</h2>
-    <form class="form" autocomplete="off" novalidate method="POST">
+    <form id="takeaway-form" class="form" autocomplete="off" novalidate method="POST">
         <div class="field">
             <label for="drink" class="field__label">Napój</label>
-            <select name="drink" id="drink" class="field__input <%= errors.drink ? 'field__input--error' : '' %>">
-                <option value="" <%= !values.drink ? 'selected' : '' %>>-- Wybierz napój --</option>
+            <select name="drink" id="drink" class="field__input">
+                <option value="">-- Wybierz napój --</option>
                 <% for (const menuItem of Object.values(menu).filter(i => !i.extra)) { %>
-                    <option value="<%= menuItem.key %>" <%= values.drink === menuItem.key ? 'selected' : '' %>><%= menuItem.label %></option>
+                    <option value="<%= menuItem.key %>"><%= menuItem.label %></option>
                 <% } %>
             </select>
-            <small class="field__error-msg"><%= errors.drink ?? '' %></small>
+            <small id="drink-error" class="field__error-msg"></small>
         </div>
         <fieldset class="form__fieldset">
             <legend class="field__label">Rozmiar</legend>
-            <% const selectedSize = values.size ?? Object.values(sizes)[0].key; %>
             <% for (const size of Object.values(sizes)) { %>
-                <input id="size-<%= size.key %>" type="radio" name="size" value="<%= size.key %>"
-                        <%= size.key === selectedSize ? 'checked' : '' %>>
-                <label for="size-<%= size.key %>"><%= size.label %></label>
+                <input id="size-<%= size.key %>" type="radio" name="size" value="<%= size.key %>" <%= size.default ? 'checked' : ''%>>
+                <label for="size-<%= size.key %>" ><%= size.label %></label>
             <% } %>
         </fieldset>
         <div class="field">
             <label for="quantity" class="field__label">Ilość</label>
-            <input name="quantity" id="quantity" type="number" placeholder="1"
-                   class="field__input <%= errors.quantity ? 'field__input--error' : '' %>"
-                   value="<%= values.quantity ?? '1' %>">
-            <small class="field__error-msg"><%= errors.quantity ?? '' %></small>
+            <input name="quantity" id="quantity" type="number" class="field__input" value="1">
+            <small id="quantity-error" class="field__error-msg"></small>
         </div>
         <fieldset class="form__fieldset">
             <legend class="field__label">Dodatki</legend>
-            <% const selectedExtras = [].concat(values.extras ?? []); %>
             <% for (const extra of Object.values(menu).filter(i => i.extra)) { %>
-                <input id="extra-<%= extra.key %>" type="checkbox" name="extras" value="<%= extra.key %>"
-                        <%= selectedExtras.includes(extra.key) ? 'checked' : '' %>>
+                <input id="extra-<%= extra.key %>" type="checkbox" name="extras" value="<%= extra.key %>">
                 <label for="extra-<%= extra.key %>"><%= extra.label %></label>
             <% } %>
         </fieldset>
         <div class="field">
             <label for="time" class="field__label">Godzina odbioru (dziś)</label>
-            <select name="time" id="time" class="field__input <%= errors.time ? 'field__input--error' : '' %>">
-                <option value="" <%= !values.time ? 'selected' : '' %>>-- Wybierz --</option>
+            <select name="time" id="time" class="field__input">
+                <option value="" selected hidden>-- Wybierz --</option>
                 <% for (const slot of hourSlots) { %>
-                    <option value="<%= slot %>" <%= values.time === slot ? 'selected' : '' %>><%= slot %></option>
+                    <option value="<%= slot %>"><%= slot %></option>
                 <% } %>
             </select>
-            <small class="field__error-msg"><%= errors.time ?? '' %></small>
+            <small id="time-error" class="field__error-msg"></small>
         </div>
         <div class="field">
             <label for="code" class="field__label">Kod rabatowy (opcjonalnie)</label>
             <input name="code" id="code" type="text" placeholder="np. KAWA-2026"
                    class="field__input <%= errors.code ? 'field__input--error' : '' %>"
                    value="<%= values.code ?? '' %>">
-            <small class="field__error-msg"><%= errors.code ?? '' %></small>
+            <small id="code-error" class="field__error-msg"><%= errors.code ?? '' %></small>
         </div>
-        <button type="submit" class="btn btn--primary full-width">Złóż zamówienie</button>
+        <button id="takeaway-submit" type="submit" class="btn btn--primary full-width">Złóż zamówienie</button>
     </form>
 </section>
 <%- include('partials/footer.ejs') %>

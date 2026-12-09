@@ -3,21 +3,24 @@ import path from 'node:path';
 
 import {openHours} from "./config/open-hours.js";
 import {links} from "./config/links.js";
-import {formatPrice, formatPeople} from "./utils/format.js";
+import {formatPeople, formatPrice} from "./utils/format.js";
 import {middlewareLogger} from "./logger/logger.js";
 import reservationRoutes from "./routes/reservation-routes.js";
-import takeawayRoutes from "./routes/takeaway-routes.js";
+import orderRoutes from "./routes/takeaway-routes.js";
+import apiRoutes from "./routes/api-routes.js";
 import {errorHandler, handleNotFound} from "./errors/error-handler.js";
 
 const app = express();
-app.use(express.urlencoded({extended: false}));
+app.use(express.urlencoded({extended: false}));//todo: remove
+app.use(express.json());
 app.use(middlewareLogger);
 app.use(express.static(path.join(import.meta.dirname, 'public')));
 app.set('view engine', 'ejs');
 app.set('views', path.join(import.meta.dirname, 'views'));
 
 app.use("/reservation", reservationRoutes);
-app.use('/takeaway', takeawayRoutes);
+app.use('/order', orderRoutes);
+app.use('/api', apiRoutes)
 
 app.locals.links = links;
 app.locals.formatPrice = formatPrice;
@@ -39,7 +42,6 @@ app.listen(port, () => {
     console.log(`Server is running on http://localhost:${port}`);
 });
 
-//todo: README.md
 //todo: refactor links
 //todo: open hours dependent on day of the week
 //todo: openHoursIntervals should cut unreachable hours (1h for reservation, 15min for takeaway
