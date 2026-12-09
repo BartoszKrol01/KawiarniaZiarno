@@ -4,12 +4,12 @@
 title: 'Zamówienie na wynos',
 description: 'Formularz służący do zamawiania kawy online w Kawiarni Ziarno',
 styles: ['form'],
-scripts: ['takeaway-form'] }) %>
+scripts: ['order-form'] }) %>
 <body>
 <%- include('partials/header.ejs', {active: links.order.key, subheader: 'Zamów kawę i odbierz bez kolejki'}) %>
 <section>
     <h2>Zamówienie na wynos</h2>
-    <form id="takeaway-form" class="form" autocomplete="off" novalidate method="POST">
+    <form id="order-form" class="form" autocomplete="off" novalidate method="POST">
         <div class="field">
             <label for="drink" class="field__label">Napój</label>
             <select name="drink" id="drink" class="field__input">
@@ -56,7 +56,7 @@ scripts: ['takeaway-form'] }) %>
                    value="<%= values.code ?? '' %>">
             <small id="code-error" class="field__error-msg"><%= errors.code ?? '' %></small>
         </div>
-        <button id="takeaway-submit" type="submit" class="btn btn--primary full-width">Złóż zamówienie</button>
+        <button id="order-submit" type="submit" class="btn btn--primary full-width">Złóż zamówienie</button>
     </form>
 </section>
 <%- include('partials/footer.ejs') %>

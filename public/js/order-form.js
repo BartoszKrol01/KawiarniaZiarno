@@ -1,8 +1,8 @@
 const FIELD_ERROR_CLASS_NAME = 'field__input--error';
 const ERROR_ELEMENT_SUFFIX = '-error'
 
-const form = document.getElementById('takeaway-form');
-const submitButton = document.getElementById('takeaway-submit');
+const form = document.getElementById('order-form');
+const submitButton = document.getElementById('order-submit');
 
 form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -11,7 +11,7 @@ form.addEventListener('submit', async (event) => {
     try {
         form.querySelectorAll(`.${FIELD_ERROR_CLASS_NAME}`).forEach(el => el.classList.remove(FIELD_ERROR_CLASS_NAME));
         form.querySelectorAll('small').forEach(el => el.textContent = '')
-
+//todo: add validation
         const formData = new FormData(form);
         const data = {
             ...Object.fromEntries(formData),

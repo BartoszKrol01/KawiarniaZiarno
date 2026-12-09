@@ -6,7 +6,7 @@ import {links} from "./config/links.js";
 import {formatPeople, formatPrice} from "./utils/format.js";
 import {middlewareLogger} from "./logger/logger.js";
 import reservationRoutes from "./routes/reservation-routes.js";
-import orderRoutes from "./routes/takeaway-routes.js";
+import orderRoutes from "./routes/order-routes.js";
 import apiRoutes from "./routes/api-routes.js";
 import {errorHandler, handleNotFound} from "./errors/error-handler.js";
 
@@ -44,8 +44,6 @@ app.listen(port, () => {
 
 //todo: refactor links
 //todo: open hours dependent on day of the week
-//todo: openHoursIntervals should cut unreachable hours (1h for reservation, 15min for takeaway
-//todo: takeaway-confirmation should use img instead of icon
-//todo: forms should use img cross instead of icon
+//todo: openHoursIntervals should cut unreachable hours (1h for reservation, 15min for order
+//todo: use images instead of icons
 //todo: restyle contract link
-//todo: handle 404

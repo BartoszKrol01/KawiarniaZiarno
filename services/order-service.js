@@ -2,10 +2,10 @@ import {JsonRepository} from "../repositories/JsonRepository.js";
 import {menu, sizes, MORNING_DISCOUNT, CODE_DISCOUNT} from "../config/menu.js";
 import {ApplicationError} from "../errors/ApplicationError.js";
 
-const takeawayRepository = new JsonRepository('takeaway');
-await takeawayRepository.init();
+const orderRepository = new JsonRepository('order');
+await orderRepository.init();
 
-export function validateTakeawayOrder(data) {
+export function validateOrder(data) {
     const errors = {};
 
     if (!data.drink)
@@ -25,8 +25,8 @@ export function validateTakeawayOrder(data) {
     return errors;
 }
 
-export async function createNewTakeawayOrder(request) {
-    const takeawayOrder = {
+export async function createOrder(request) {
+    const order = {
         time: request.time,
         drink: request.drink,
         size: request.size,
@@ -34,20 +34,20 @@ export async function createNewTakeawayOrder(request) {
         extras: [].concat(request.extras ?? []),
         code: request.code
     }
-    return await takeawayRepository.save(takeawayOrder);
+    return await orderRepository.save(order);
 }
 
-export async function findTakeawayOrder(id) {
+export async function findOrder(id) {
     id = Number(id);
-    const takeawayOrder = takeawayRepository.findById(id);
-    if (!takeawayOrder)
+    const order = orderRepository.findById(id);
+    if (!order)
         throw new ApplicationError(404, 'Nie znaleziono zamówienia', `Zamówienie o numerze ${id} nie zostało znalezione.`)
-    const drink = menu[takeawayOrder.drink];
-    const size = sizes[takeawayOrder.size];
+    const drink = menu[order.drink];
+    const size = sizes[order.size];
     const pricePerPiece = drink.basePrice * size.multiplier;
-    const quantity = takeawayOrder.quantity;
+    const quantity = order.quantity;
     const drinkSum = pricePerPiece * quantity;
-    const extras = takeawayOrder.extras.map(key => {
+    const extras = order.extras.map(key => {
         const menuItem = menu[key]
         return {
             label: menuItem.label,
@@ -59,24 +59,24 @@ export async function findTakeawayOrder(id) {
     const discounts = [];
     let toPay = sum;
 
-    if (Temporal.PlainTime.compare(Temporal.PlainTime.from(takeawayOrder.time), MORNING_DISCOUNT.until) < 0) {
+    if (Temporal.PlainTime.compare(Temporal.PlainTime.from(order.time), MORNING_DISCOUNT.until) < 0) {
         const value = roundToGrosz(toPay * MORNING_DISCOUNT.percent / 100);
         discounts.push({label: 'Poranna promocja', percent: MORNING_DISCOUNT.percent, discount: value});
         toPay -= value;
     }
 
-    if (takeawayOrder.code) {
+    if (order.code) {
         const value = roundToGrosz(toPay * CODE_DISCOUNT.percent / 100);
-        discounts.push({label: `Kod ${takeawayOrder.code.toUpperCase()}`, percent: CODE_DISCOUNT.percent, discount: value});
+        discounts.push({label: `Kod ${order.code.toUpperCase()}`, percent: CODE_DISCOUNT.percent, discount: value});
         toPay -= value;
     }
     return {
-        id: `Z-${String(takeawayOrder.id).padStart(4, '0')}`,
+        id: `Z-${String(order.id).padStart(4, '0')}`,
         drink: {label: drink.label, basePrice: drink.basePrice, sum: drinkSum, pricePerPiece},
         size,
         quantity,
         extras,
-        time: takeawayOrder.time,
+        time: order.time,
         sum,
         charge: roundToGrosz(toPay),
         discounts
