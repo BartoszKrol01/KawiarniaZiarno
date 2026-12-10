@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import path from 'node:path';
 
 export class JsonRepository {
@@ -26,8 +26,13 @@ export class JsonRepository {
     }
 
     async save(obj) {
-        obj.id = this.#findMaxId()
-        this.#entities.push(obj)
+        if (!obj.id) {
+            obj.id = this.#findMaxId()
+            this.#entities.push(obj)
+        } else {
+            const existingEntityIndex = this.#entities.findIndex(entity => entity.id === obj.id)
+            this.#entities[existingEntityIndex] = obj;
+        }
         const json = JSON.stringify(this.#entities);
         await writeFile(this.#filePath, json, 'utf8');
         return obj;

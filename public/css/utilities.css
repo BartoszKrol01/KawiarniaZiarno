@@ -18,3 +18,11 @@
 .align-center {
     text-align: center;
 }
+
+.text-bold {
+    font-weight: bold;
+}
+
+.text-brown {
+    color: var(--brown);
+}

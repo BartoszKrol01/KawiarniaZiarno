@@ -1,6 +1,7 @@
 import {JsonRepository} from "../repositories/JsonRepository.js";
-import {menu, sizes, MORNING_DISCOUNT, CODE_DISCOUNT} from "../config/menu.js";
+import {CODE_DISCOUNT, menu, MORNING_DISCOUNT, sizes} from "../config/menu.js";
 import {ApplicationError} from "../errors/ApplicationError.js";
+import {orderStatus, UPDATE_ORDER_STATUS_PROBABILITY, UPDATE_ORDER_STATUS_TIME_INTERVAL} from "../config/order.js";
 
 const orderRepository = new JsonRepository('order');
 await orderRepository.init();
@@ -32,9 +33,47 @@ export async function createOrder(request) {
         size: request.size,
         quantity: request.quantity,
         extras: [].concat(request.extras ?? []),
-        code: request.code
+        code: request.code,
+        status: orderStatus.accepted.key,
+        createdAt: Temporal.Now.plainDateTimeISO().toString()
     }
-    return await orderRepository.save(order);
+    const savedOrder = await orderRepository.save(order);
+    simulateOrderCompletion(savedOrder.id);
+    return savedOrder;
+}
+
+async function simulateOrderCompletion(orderId) {
+    const order = await orderRepository.findById(orderId);
+    if (!order || !order.status || order.status === 'ready')
+        return;
+
+    const shouldUpdateStatus = Math.random() < UPDATE_ORDER_STATUS_PROBABILITY;
+    if (shouldUpdateStatus) {
+        const currentStatus = orderStatus[order.status];
+        order.status = orderStatus[currentStatus.next].key;
+        orderRepository.save(order);
+    }
+    setTimeout(() => simulateOrderCompletion(orderId), UPDATE_ORDER_STATUS_TIME_INTERVAL);
+}
+
+export function findOrderStatus(orderId) {
+    orderId = Number(orderId);
+    const order = orderRepository.findById(orderId);
+    if (!order)
+        throw new ApplicationError(404, 'Nie znaleziono zamówienia', `Zamówienie o numerze ${orderId} nie zostało znalezione.`)
+
+    const thisOrderCreatedAt = Temporal.PlainDateTime.from(order.createdAt);
+    const queueLength = orderRepository.findAll().filter(o => {
+        const notCompleted = o.status !== 'ready';
+        const createdAt = Temporal.PlainDateTime.from(o.createdAt)
+        return notCompleted && Temporal.PlainDateTime.compare(thisOrderCreatedAt, createdAt) >= 0
+    }).length
+
+    return {
+        status: orderStatus[order.status],
+        queueLength,
+        estimatedTime: queueLength * 5
+    }
 }
 
 export async function findOrder(id) {

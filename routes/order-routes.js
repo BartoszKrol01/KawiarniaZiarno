@@ -2,6 +2,7 @@ import express from 'express';
 import {menu, sizes} from "../config/menu.js";
 import {openHoursIntervals} from "../config/open-hours.js";
 import {findOrder} from "../services/order-service.js";
+import {orderStatus} from "../config/order.js";
 
 const router = express.Router();
 
@@ -18,7 +19,7 @@ router.get('/', (req, res) => {
 
 router.get('/:id', async (req, res) => {
     const order = await findOrder(req.params.id);
-    res.render('order-confirmation', {order});
+    res.render('order-confirmation', {order, orderStatus});
 })
 
 export default router;
