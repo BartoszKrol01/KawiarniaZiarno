@@ -3,12 +3,36 @@
 <%- include('partials/head.ejs', {
 title: 'Paragon zamówienia',
 description: 'Paragon zamówienia na wynos w Kawiarni Ziarno',
-styles: ['takeaway-confirmation']}) %>
+styles: ['order-confirmation'],
+scripts: ['order-status'] }) %>
 <body>
-<%- include('partials/header.ejs', {active: links.takeaway.key, subheader: 'Twoja kawa już się parzy'}) %>
+<%- include('partials/header.ejs', {active: links.order.key, subheader: 'Twoja kawa już się parzy'}) %>
 <section>
     <h2>Zamówienie przyjęte</h2>
-    <p class="confirmation">Zamówienie przyjęte - będzie gotowe na wybraną godzinę.</p>
+    <div class="status">
+        <div class="one-line padding-left">
+            <h3 id="status-header"></h3>
+            <span class="spinner"></span>
+        </div>
+        <ol id="steps" class="steps">
+            <% for (const s of Object.values(orderStatus)) { %>
+                <li id="<%= s.key %>" class="steps__item" data-ordinal="<%= s.ordinal %>"><%= s.label %></li>
+            <% } %>
+        </ol>
+        <div class="space-between status__info">
+            <div class="one-line">
+                <p>Pozycja w kolejce: </p>
+                <p id="queue-length" class="text-bold text-brown"></p>
+            </div>
+            <div class="one-line">
+                <p>Gotowe za ok. </p>
+                <p id="estimated-time" class="text-bold text-brown"> min.</p>
+            </div>
+        </div>
+        <p class="status__ready-message">
+            Podejdź do lady z numerem <strong><%= order.id %></strong>
+        </p>
+    </div>
 
     <div class="receipt">
         <h3 class="receipt__title">☕ Kawiarnia Ziarno</h3>
@@ -56,7 +80,7 @@ styles: ['takeaway-confirmation']}) %>
         <p class="muted align-center">Płatność przy odbiorze, Dziękujemy!</p>
     </div>
 
-    <a class="btn btn--secondary" href="<%= links.takeaway.href %>">Nowe zamówienie</a>
+    <a class="btn btn--secondary" href="<%= links.order.href %>">Nowe zamówienie</a>
 </section>
 <%- include('partials/footer.ejs') %>
 </body>

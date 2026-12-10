@@ -11,8 +11,8 @@ export const menu = {
 
 export const sizes = {
     s: {key: 's', label: 'S (mały)', multiplier: 1},
-    m: {key: 'm', label: 'M (średni)', multiplier: 1.3},
-    l: {key: 'l', label: 'L (duży)', multiplier: 1.6}
+    m: {key: 'm', label: 'M (średni)', multiplier: 1.3, default: true},
+    l: {key: 'l', label: 'L (duży)', multiplier: 1.6},
 }
 
 export const MORNING_DISCOUNT = {until: '11:00', percent: 15};
