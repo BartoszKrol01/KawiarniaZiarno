@@ -26,6 +26,7 @@ scripts: ['order-form'] }) %>
                 <input id="size-<%= size.key %>" type="radio" name="size" value="<%= size.key %>" <%= size.default ? 'checked' : ''%>>
                 <label for="size-<%= size.key %>" ><%= size.label %></label>
             <% } %>
+            <small id="size-error" class="field__error-msg"></small>
         </fieldset>
         <div class="field">
             <label for="quantity" class="field__label">Ilość</label>

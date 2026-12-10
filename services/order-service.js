@@ -2,28 +2,13 @@ import {JsonRepository} from "../repositories/JsonRepository.js";
 import {CODE_DISCOUNT, menu, MORNING_DISCOUNT, sizes} from "../config/menu.js";
 import {ApplicationError} from "../errors/ApplicationError.js";
 import {orderStatus, UPDATE_ORDER_STATUS_PROBABILITY, UPDATE_ORDER_STATUS_TIME_INTERVAL} from "../config/order.js";
+import {validateOrder as validateOrderRules} from "../public/js/shared/order-validation.js";
 
 const orderRepository = new JsonRepository('order');
 await orderRepository.init();
 
 export function validateOrder(data) {
-    const errors = {};
-
-    if (!data.drink)
-        errors.drink = '❌ Wybierz napój.';
-
-    if (!data.quantity || data.quantity < 1 || data.quantity > 10)
-        errors.quantity = '❌ Jednorazowo możesz zamówić od 1 do 10 napojów';
-
-    if (!isTimeValid(data.time)) {
-        errors.time = '❌ Godzina odbioru niedostępna - wybierz odbiór co najmniej 15 minut od teraz.';
-    }
-
-    if (!isCodeValid(data.code?.trim())) {
-        errors.code = '❌ Nieprawidłowy kod rabatowy (format: KAWA-1234)';
-    }
-
-    return errors;
+    return validateOrderRules(data);
 }
 
 export async function createOrder(request) {
@@ -120,21 +105,6 @@ export async function findOrder(id) {
         charge: roundToGrosz(toPay),
         discounts
     }
-}
-
-function isTimeValid(timeText) {
-    if (!timeText)
-        return false;
-
-    const chosen = Temporal.PlainTime.from(timeText);
-    const earliestPossiblePickupTime = Temporal.Now.plainTimeISO().add({minutes: 15});
-    return Temporal.PlainTime.compare(chosen, earliestPossiblePickupTime) >= 0;
-}
-
-function isCodeValid(code) {
-    if (!code)
-        return true;
-    return /^[A-Z]+-\d+$/u.test(code);
 }
 
 function roundToGrosz(value) {

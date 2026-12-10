@@ -14,6 +14,6 @@
     <% } %>
     <link rel="stylesheet" href="/css/utilities.css">
     <% for (const script of (locals.scripts ?? [])) { %>
-        <script src="/js/<%= script %>.js" defer></script>
+        <script type="module" src="/js/<%= script %>.js"></script>
     <% } %>
 </head>
